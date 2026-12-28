@@ -7,10 +7,10 @@
 
 <style>
 :root {
-  --red-main: #dc2626;
-  --red-light: #fee2e2;
-  --blue-main: #2563eb;
-  --blue-light: #dbeafe;
+  --red-main: #d93829;
+  --blue-main: #1d8fe1;
+  --green-main: #1f9d55;
+  --yellow-main: #d4a017;
 }
 
 * {
@@ -45,33 +45,33 @@ body {
 }
 
 .board-wrapper {
-  position: relative;
-  background: #0f172a;
-  padding: 16px;
-  border-radius: 24px;
-  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 26px;
+  box-shadow: 0 20px 40px rgba(15,23,42,.22);
+  border: 2px solid #cbd5e1;
 }
 
 canvas {
   display: block;
-  background: white;
-  border-radius: 12px;
+  background: #ffffff;
+  border-radius: 18px;
   cursor: pointer;
   max-width: 100%;
   height: auto;
 }
 
 .panel {
-  width: 380px;
+  width: 370px;
   max-width: 100%;
   background: white;
   border-radius: 20px;
-  padding: 24px;
+  padding: 22px;
   box-shadow: 0 10px 25px rgba(0,0,0,.1);
   border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .header-box {
@@ -90,7 +90,7 @@ canvas {
 }
 
 .main-title {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 900;
   color: #0f172a;
   margin: 4px 0;
@@ -107,73 +107,50 @@ canvas {
 .gameplay-section {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .menu-btn {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   border: none;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: all .2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  box-shadow: 0 4px 6px rgba(0,0,0,.05);
+  gap: 8px;
 }
 
-.menu-btn:hover {
-  transform: translateY(-2px);
-}
-
+.menu-btn:hover { transform: translateY(-2px); }
 .btn-red { background: var(--red-main); color: white; }
-.btn-red:hover { background: #b91c1c; }
 .btn-blue { background: var(--blue-main); color: white; }
-.btn-blue:hover { background: #1d4ed8; }
-.btn-slate { background: #475569; color: white; }
-.btn-slate:hover { background: #334155; }
+.btn-slate { background: #334155; color: white; }
 .btn-outline { background: #f8fafc; border: 2px solid #cbd5e1; color: #334155; }
-.btn-outline:hover { background: #f1f5f9; }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: #475569;
-  text-transform: uppercase;
-  letter-spacing: .5px;
-}
-
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-label { font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; }
 select {
-  padding: 10px;
+  padding: 9px;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   font-size: 13px;
   font-weight: 600;
   background: #f8fafc;
-  color: #1e293b;
-  cursor: pointer;
 }
 
 .turn-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  padding: 11px 14px;
   border-radius: 12px;
   font-weight: 800;
-  font-size: 18px;
+  font-size: 17px;
 }
-
 .banner-red { background: #fef2f2; border: 2px solid #fca5a5; color: var(--red-main); }
 .banner-blue { background: #eff6ff; border: 2px solid #93c5fd; color: var(--blue-main); }
 
@@ -181,7 +158,7 @@ select {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 12px;
   background: #f8fafc;
   border-radius: 16px;
@@ -198,40 +175,28 @@ select {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 32px;
-  font-weight: 900;
-  color: #0f172a;
+  font-size: 34px;
   cursor: pointer;
   user-select: none;
-  transition: transform .15s;
 }
 
-.dice-cube:active { transform: scale(.9); }
-.dice-cube.rolling { animation: diceRoll .4s infinite alternate; }
-
+.dice-cube.rolling { animation: diceRoll .35s infinite alternate; }
 @keyframes diceRoll {
   0% { transform: rotate(0deg) scale(1); }
   100% { transform: rotate(360deg) scale(1.1); }
 }
 
-.roll-hint {
-  font-size: 11px;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  text-align: center;
-}
+.roll-hint { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
 
 .message-box {
   background: #f1f5f9;
-  border-left: 4px solid #64748b;
+  border-left: 4px solid #475569;
   border-radius: 8px;
-  padding: 12px;
+  padding: 11px;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.45;
-  color: #334155;
-  min-height: 52px;
+  min-height: 50px;
 }
 
 .score-cards {
@@ -239,21 +204,14 @@ select {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-
-.score-card {
-  padding: 10px;
-  border-radius: 10px;
-  text-align: center;
-}
-
+.score-card { padding: 10px; border-radius: 10px; text-align: center; }
 .score-card.red { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
 .score-card.blue { background: #dbeafe; border: 1px solid #93c5fd; color: #1e40af; }
-
 .score-val { font-size: 20px; font-weight: 800; }
 .score-label { font-size: 11px; font-weight: 700; text-transform: uppercase; }
 
 .tournament-log {
-  max-height: 200px;
+  max-height: 180px;
   overflow-y: auto;
   white-space: pre-wrap;
   border: 1px solid #cbd5e1;
@@ -262,32 +220,23 @@ select {
   padding: 10px;
   font-size: 11px;
   font-family: monospace;
-  line-height: 1.6;
 }
 
 .hidden { display: none !important; }
-
-@media(max-width: 900px) {
-  .container { flex-direction: column; align-items: center; }
-  .board-wrapper { width: 100%; max-width: 704px; padding: 8px; }
-  canvas { width: 100%; height: auto; }
-  .panel { width: 100%; max-width: 704px; }
-}
 </style>
 </head>
 
 <body>
-
 <div class="container">
   <div class="board-wrapper">
-    <canvas id="board" width="672" height="672"></canvas>
+    <canvas id="board" width="675" height="675"></canvas>
   </div>
 
   <div class="panel">
     <div class="header-box">
       <p class="academic-tag">CSE 4383 • AI & Expert Systems</p>
       <h1 class="main-title">LUDO AI</h1>
-      <p class="subtitle">Two-Player Academic Variant</p>
+      <p class="subtitle">Classic Cross-Board • 2-Player AI</p>
     </div>
 
     <div id="menuView" class="menu-section">
@@ -296,7 +245,7 @@ select {
       <button class="menu-btn btn-slate" onclick="startGame('ai_ai')">🤖 AI vs AI 🤖</button>
 
       <div class="form-group">
-        <label class="form-label">AI Difficulty / Heuristic (Blue)</label>
+        <label class="form-label">AI Heuristic (Blue)</label>
         <select id="blueHeuristicSelect">
           <option value="0">H1 - Progress</option>
           <option value="1">H2 - Safety</option>
@@ -331,7 +280,6 @@ select {
       </div>
 
       <button id="aiStepBtn" class="menu-btn btn-slate hidden" onclick="aiStep()">⏩ Next AI Turn (Space)</button>
-
       <div class="message-box" id="messageBox">Roll the dice to start the game!</div>
 
       <div class="score-cards">
@@ -359,136 +307,105 @@ select {
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
 
-const CELL = 48;
-const GRID = 14;
-const BOARD_SIZE = CELL * GRID;
+const GRID = 15;
+const CELL = canvas.width / GRID; // 45px
 
 const PLAYER_NAMES = ["Red", "Blue"];
-const COLORS = { Red: "#dc2626", Blue: "#2563eb" };
-const LIGHT_COLORS = { Red: "#fee2e2", Blue: "#dbeafe" };
-const START_INDEX = { Red: 6, Blue: 32 };
+const COLORS = {
+  Red: "#d93829",
+  Blue: "#1d8fe1",
+  Green: "#1f9d55",
+  Yellow: "#d4a017"
+};
+
+// Classic 52-cell clockwise cross-board loop (col, row)
+const TRACK = [
+  [6,1],[6,2],[6,3],[6,4],[6,5],
+  [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+  [0,7],[0,8],
+  [1,8],[2,8],[3,8],[4,8],[5,8],
+  [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+  [7,14],[8,14],
+  [8,13],[8,12],[8,11],[8,10],[8,9],
+  [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+  [14,7],[14,6],
+  [13,6],[12,6],[11,6],[10,6],[9,6],
+  [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+  [7,0],[6,0]
+];
+
+const START_INDEX = { Red: 1, Blue: 27 }; // Red start (1,6) -> index 8? Adjust to exact match:
+// Let's map Red start to [1,6] (index 8) and Blue start to [13,8] (index 34)
+START_INDEX.Red = 8;
+START_INDEX.Blue = 34;
+
 const SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
 
-// 52-cell outer loop (14x14 grid)
-const TRACK = [];
-for (let x = 0; x < GRID; x++) TRACK.push([x, 0]);
-for (let y = 1; y < GRID; y++) TRACK.push([GRID - 1, y]);
-for (let x = GRID - 2; x >= 0; x--) TRACK.push([x, GRID - 1]);
-for (let y = GRID - 2; y > 0; y--) TRACK.push([0, y]);
-
-// Home lanes aligned to the center 4x4 HOME block (cols/rows 5..8)
 const HOME_LANES = {
-  Red: [
-    [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 6]
-  ],
-  Blue: [
-    [7, 12], [7, 11], [7, 10], [7, 9], [7, 8], [7, 7]
-  ]
+  Red:  [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+  Blue: [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
 };
 
-// Base token centers matching the 5x5 corner quadrants (cells 0..4 and 9..13)
 const BASES = {
-  Red: [
-    [1.6, 1.6], [3.4, 1.6],
-    [1.6, 3.4], [3.4, 3.4]
-  ],
-  Blue: [
-    [10.6, 10.6], [12.4, 10.6],
-    [10.6, 12.4], [12.4, 12.4]
-  ]
+  Red:  [[1.8, 1.8], [3.6, 1.8], [1.8, 3.6], [3.6, 3.6]],
+  Blue: [[11.4, 11.4], [13.2, 11.4], [11.4, 13.2], [13.2, 13.2]]
 };
 
-let state = { red: [-1, -1, -1, -1], blue: [-1, -1, -1, -1], turn: 0 };
-let die = null;
-let legal = [];
-let mode = "menu";
-let humanPlayer = 0;
-let redHeuristic = 3;
-let blueHeuristic = 3;
-let winner = null;
-let message = "Welcome! Choose a mode to play.";
-let isRolling = false;
+let state = { red: [-1,-1,-1,-1], blue: [-1,-1,-1,-1], turn: 0 };
+let die = null, legal = [], mode = "menu", humanPlayer = 0;
+let redHeuristic = 3, blueHeuristic = 3, winner = null;
+let message = "Choose a mode to play.", isRolling = false;
+let gameVersion = 0, rollTimer = null, aiTimer = null, tournamentRunning = false;
 
-let gameVersion = 0;
-let rollTimer = null;
-let aiTimer = null;
-let tournamentRunning = false;
-
-function cloneState(s) {
-  return { red: [...s.red], blue: [...s.blue], turn: s.turn };
-}
-
-function globalTrackIndex(p, progress) {
-  return (START_INDEX[PLAYER_NAMES[p]] + progress) % 52;
-}
-
-function isWinner(s, p) {
-  const tokens = p === 0 ? s.red : s.blue;
-  return tokens.every(pos => pos === 58);
-}
+function cloneState(s) { return { red: [...s.red], blue: [...s.blue], turn: s.turn }; }
+function globalTrackIndex(p, progress) { return (START_INDEX[PLAYER_NAMES[p]] + progress) % 52; }
+function isWinner(s, p) { return (p === 0 ? s.red : s.blue).every(x => x === 58); }
 
 function legalMoves(s, p, d) {
-  const result = [];
-  const tokens = p === 0 ? s.red : s.blue;
-  for (let i = 0; i < tokens.length; i++) {
-    const pos = tokens[i];
+  const res = [], toks = p === 0 ? s.red : s.blue;
+  for (let i = 0; i < 4; i++) {
+    const pos = toks[i];
     if (pos === 58) continue;
-    if (pos === -1) {
-      if (d === 6) result.push(i);
-    } else if (pos + d <= 58) {
-      result.push(i);
-    }
+    if (pos === -1 && d === 6) res.push(i);
+    else if (pos >= 0 && pos + d <= 58) res.push(i);
   }
-  return result;
+  return res;
 }
 
-function applyMove(s, p, tokenIdx, d) {
-  const next = cloneState(s);
-  const own = p === 0 ? next.red : next.blue;
-  const opponent = p === 0 ? next.blue : next.red;
-
-  own[tokenIdx] = own[tokenIdx] === -1 ? 0 : own[tokenIdx] + d;
-  const landing = own[tokenIdx];
-
+function applyMove(s, p, idx, d) {
+  const nxt = cloneState(s);
+  const own = p === 0 ? nxt.red : nxt.blue;
+  const opp = p === 0 ? nxt.blue : nxt.red;
+  own[idx] = own[idx] === -1 ? 0 : own[idx] + d;
+  const landing = own[idx];
   if (landing >= 0 && landing <= 51) {
     const target = globalTrackIndex(p, landing);
     if (!SAFE_INDICES.has(target)) {
-      for (let j = 0; j < opponent.length; j++) {
-        const oppPos = opponent[j];
-        if (oppPos >= 0 && oppPos <= 51 && globalTrackIndex(1 - p, oppPos) === target) {
-          opponent[j] = -1;
-        }
+      for (let j = 0; j < 4; j++) {
+        if (opp[j] >= 0 && opp[j] <= 51 && globalTrackIndex(1 - p, opp[j]) === target) opp[j] = -1;
       }
     }
   }
-
-  next.turn = d === 6 ? p : 1 - p;
-  return next;
+  nxt.turn = d === 6 ? p : 1 - p;
+  return nxt;
 }
 
 function applyNoMove(s, p, d) {
-  const next = cloneState(s);
-  next.turn = d === 6 ? p : 1 - p;
-  return next;
+  const nxt = cloneState(s);
+  nxt.turn = d === 6 ? p : 1 - p;
+  return nxt;
 }
 
 function tokenPosition(p, progress, idx) {
   if (progress === -1) return BASES[PLAYER_NAMES[p]][idx];
   if (progress === 58) return null;
-  if (progress <= 51) {
-    const [cx, cy] = TRACK[globalTrackIndex(p, progress)];
-    return [cx + 0.5, cy + 0.5];
-  }
-  const [cx, cy] = HOME_LANES[PLAYER_NAMES[p]][progress - 52];
-  return [cx + 0.5, cy + 0.5];
+  const [c, r] = progress <= 51 ? TRACK[globalTrackIndex(p, progress)] : HOME_LANES[PLAYER_NAMES[p]][progress - 52];
+  return [c + 0.5, r + 0.5];
 }
 
 function playerFeatures(s, p) {
-  const own = p === 0 ? s.red : s.blue;
-  const opp = p === 0 ? s.blue : s.red;
-
+  const own = p === 0 ? s.red : s.blue, opp = p === 0 ? s.blue : s.red;
   let progress = 0, finished = 0, homeLane = 0, safe = 0, exposed = 0, threats = 0;
-
   for (const pos of own) {
     if (pos > 0) progress += pos;
     if (pos === 58) finished++;
@@ -496,262 +413,208 @@ function playerFeatures(s, p) {
     if (pos >= 0 && pos <= 51) {
       const idx = globalTrackIndex(p, pos);
       if (SAFE_INDICES.has(idx)) safe++;
-      const threatened = opp.some(op => {
-        if (op < 0 || op > 51) return false;
-        const dist = (idx - globalTrackIndex(1 - p, op) + 52) % 52;
-        return dist >= 1 && dist <= 6;
-      });
-      if (threatened) exposed++;
+      if (opp.some(op => op >= 0 && op <= 51 && ((idx - globalTrackIndex(1 - p, op) + 52) % 52) >= 1 && ((idx - globalTrackIndex(1 - p, op) + 52) % 52) <= 6)) exposed++;
     }
   }
-
   for (const op of opp) {
     if (op >= 0 && op <= 51) {
       const oi = globalTrackIndex(1 - p, op);
-      if (own.some(pos => {
-        if (pos < 0 || pos > 51) return false;
-        const dist = (oi - globalTrackIndex(p, pos) + 52) % 52;
-        return dist >= 1 && dist <= 6;
-      })) {
-        threats++;
-      }
+      if (own.some(pos => pos >= 0 && pos <= 51 && ((oi - globalTrackIndex(p, pos) + 52) % 52) >= 1 && ((oi - globalTrackIndex(p, pos) + 52) % 52) <= 6)) threats++;
     }
   }
-
   return [progress, finished, homeLane, safe, exposed, threats];
 }
 
 function evaluate(s, p, hid) {
   if (isWinner(s, p)) return 100000;
   if (isWinner(s, 1 - p)) return -100000;
-
   const [pr, f, h, sa, e, t] = playerFeatures(s, p);
   const [opr, of, oh, osa, oe, ot] = playerFeatures(s, 1 - p);
-
   let score = 0;
   if (hid === 0) score = 1.0 * (pr - opr) + 32 * (f - of) + 3 * (h - oh);
   else if (hid === 1) score = 0.55 * (pr - opr) + 34 * (f - of) + 13 * (sa - osa) - 11 * (e - oe);
   else if (hid === 2) score = 0.65 * (pr - opr) + 34 * (f - of) + 15 * (t - ot);
   else score = 0.8 * (pr - opr) + 40 * (f - of) + 7 * (h - oh) + 8 * (sa - osa) - 7 * (e - oe) + 9 * (t - ot);
-
   const ownBase = (p === 0 ? s.red : s.blue).filter(x => x === -1).length;
   const oppBase = (p === 0 ? s.blue : s.red).filter(x => x === -1).length;
   return score - 2 * (ownBase - oppBase);
 }
 
 function expectiminimax(s, depth, rootPlayer, hid) {
-  if (depth <= 0 || isWinner(s, 0) || isWinner(s, 1)) {
-    return evaluate(s, rootPlayer, hid);
-  }
+  if (depth <= 0 || isWinner(s, 0) || isWinner(s, 1)) return evaluate(s, rootPlayer, hid);
   const p = s.turn;
   let sum = 0;
   for (let d = 1; d <= 6; d++) {
     const moves = legalMoves(s, p, d);
-    if (moves.length === 0) {
-      sum += expectiminimax(applyNoMove(s, p, d), depth - 1, rootPlayer, hid);
-      continue;
-    }
-    const values = moves.map(idx => expectiminimax(applyMove(s, p, idx, d), depth - 1, rootPlayer, hid));
-    sum += p === rootPlayer ? Math.max(...values) : Math.min(...values);
+    if (!moves.length) { sum += expectiminimax(applyNoMove(s, p, d), depth - 1, rootPlayer, hid); continue; }
+    const vals = moves.map(idx => expectiminimax(applyMove(s, p, idx, d), depth - 1, rootPlayer, hid));
+    sum += p === rootPlayer ? Math.max(...vals) : Math.min(...vals);
   }
   return sum / 6;
 }
 
 function chooseAiMove(s, d, hid) {
-  const p = s.turn;
-  const moves = legalMoves(s, p, d);
+  const p = s.turn, moves = legalMoves(s, p, d);
   if (!moves.length) return null;
-  const scored = moves.map(idx => ({
-    idx,
-    val: expectiminimax(applyMove(s, p, idx, d), 1, p, hid)
-  }));
+  const scored = moves.map(idx => ({ idx, val: expectiminimax(applyMove(s, p, idx, d), 1, p, hid) }));
   scored.sort((a, b) => b.val - a.val);
-  const best = scored[0].val;
-  const tied = scored.filter(x => Math.abs(x.val - best) < 1e-9);
+  const tied = scored.filter(x => Math.abs(x.val - scored[0].val) < 1e-9);
   return tied[Math.floor(Math.random() * tied.length)].idx;
 }
 
-function drawPinToken(px, py, color, label, highlighted) {
-  if (highlighted) {
-    ctx.beginPath();
-    ctx.arc(px, py, 23, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(234, 179, 8, 0.35)";
-    ctx.fill();
-    ctx.strokeStyle = "#eab308";
-    ctx.lineWidth = 3;
-    ctx.stroke();
-  }
-
-  // Shadow
-  ctx.beginPath();
-  ctx.ellipse(px, py + 11, 11, 4.5, 0, 0, Math.PI * 2);
-  ctx.fillStyle = "rgba(15, 23, 42, 0.25)";
-  ctx.fill();
-
-  // Pin body
-  ctx.beginPath();
-  ctx.moveTo(px, py + 10);
-  ctx.bezierCurveTo(px - 15, py - 2, px - 14, py - 18, px, py - 18);
-  ctx.bezierCurveTo(px + 14, py - 18, px + 15, py - 2, px, py + 10);
-  ctx.closePath();
+function drawQuadrant(x, y, color, dots) {
   ctx.fillStyle = color;
+  ctx.fillRect(x, y, CELL * 6, CELL * 6);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x + CELL * 1.1, y + CELL * 1.1, CELL * 3.8, CELL * 3.8);
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x, y, CELL * 6, CELL * 6);
+
+  for (const [dx, dy] of dots) {
+    ctx.beginPath();
+    ctx.arc(dx * CELL, dy * CELL, 14, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+}
+
+function drawStarOutline(cx, cy, rOuter, rInner) {
+  let rot = Math.PI / 2 * 3;
+  const step = Math.PI / 5;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy - rOuter);
+  for (let i = 0; i < 5; i++) {
+    ctx.lineTo(cx + Math.cos(rot) * rOuter, cy + Math.sin(rot) * rOuter);
+    rot += step;
+    ctx.lineTo(cx + Math.cos(rot) * rInner, cy + Math.sin(rot) * rInner);
+    rot += step;
+  }
+  ctx.closePath();
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+}
+
+function drawPinMarker(px, py, color, label, highlighted) {
+  // Base ring like screenshot
+  ctx.beginPath();
+  ctx.arc(px, py + 5, 11, 0, Math.PI * 2);
+  ctx.fillStyle = highlighted ? "#facc15" : color;
   ctx.fill();
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 2.2;
+  ctx.strokeStyle = "#0f172a";
+  ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  // Inner circle with token number
+  // Pin teardrop
   ctx.beginPath();
-  ctx.arc(px, py - 8, 7.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffffff";
+  ctx.moveTo(px, py + 7);
+  ctx.bezierCurveTo(px - 13, py - 5, px - 12, py - 21, px, py - 21);
+  ctx.bezierCurveTo(px + 12, py - 21, px + 13, py - 5, px, py + 7);
+  ctx.closePath();
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fill();
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  // Colored inner gem
+  ctx.beginPath();
+  ctx.arc(px, py - 11, 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = color;
   ctx.fill();
 
-  ctx.fillStyle = color;
-  ctx.font = "bold 10px sans-serif";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 8.5px sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(label, px, py - 8);
+  ctx.fillText(label, px, py - 11);
 }
 
 function drawBoard() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Outer 52-cell track
-  for (let i = 0; i < TRACK.length; i++) {
-    const [cx, cy] = TRACK[i];
-    const x = cx * CELL;
-    const y = cy * CELL;
+  // Track grid
+  for (let r = 0; r < GRID; r++) {
+    for (let c = 0; c < GRID; c++) {
+      const inRedBase = r < 6 && c < 6;
+      const inGreenBase = r < 6 && c > 8;
+      const inYellowBase = r > 8 && c < 6;
+      const inBlueBase = r > 8 && c > 8;
+      const inCenter = r >= 6 && r <= 8 && c >= 6 && c <= 8;
+      if (inRedBase || inGreenBase || inYellowBase || inBlueBase || inCenter) continue;
 
-    ctx.fillStyle = SAFE_INDICES.has(i) ? "#e2e8f0" : "#f8fafc";
-    ctx.fillRect(x, y, CELL, CELL);
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(x, y, CELL, CELL);
+      let fill = "#ffffff";
+      if (r === 7 && c >= 1 && c <= 5) fill = COLORS.Red;
+      if (r === 7 && c >= 9 && c <= 13) fill = COLORS.Blue;
+      if (c === 7 && r >= 1 && r <= 5) fill = COLORS.Green;
+      if (c === 7 && r >= 9 && r <= 13) fill = COLORS.Yellow;
+      if (r === 6 && c === 1) fill = COLORS.Red;
+      if (r === 8 && c === 13) fill = COLORS.Blue;
+      if (r === 1 && c === 8) fill = COLORS.Green;
+      if (r === 13 && c === 6) fill = COLORS.Yellow;
 
-    if (i === START_INDEX.Red) {
-      drawStar(x + CELL / 2, y + CELL / 2, 5, 13, 6, COLORS.Red);
-    } else if (i === START_INDEX.Blue) {
-      drawStar(x + CELL / 2, y + CELL / 2, 5, 13, 6, COLORS.Blue);
-    } else if (SAFE_INDICES.has(i)) {
-      drawStar(x + CELL / 2, y + CELL / 2, 5, 11, 5, "#64748b");
+      ctx.fillStyle = fill;
+      ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(c * CELL, r * CELL, CELL, CELL);
     }
   }
 
-  // Home lanes
-  for (const name of PLAYER_NAMES) {
-    for (const [cx, cy] of HOME_LANES[name]) {
-      const x = cx * CELL;
-      const y = cy * CELL;
-      ctx.fillStyle = LIGHT_COLORS[name];
-      ctx.fillRect(x, y, CELL, CELL);
-      ctx.strokeStyle = COLORS[name];
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(x, y, CELL, CELL);
-    }
+  // Stars on safe cells
+  for (const idx of SAFE_INDICES) {
+    if (idx === START_INDEX.Red || idx === START_INDEX.Blue) continue;
+    const [c, r] = TRACK[idx];
+    drawStarOutline(c * CELL + CELL / 2, r * CELL + CELL / 2, 11, 5);
   }
 
-  // 4 corner blocks (5x5 each)
-  drawBaseSquare("Red", 0, 0, COLORS.Red, LIGHT_COLORS.Red, BASES.Red);
-  drawEmptyCorner(CELL * 9, 0, "#10b981", "GREEN");
-  drawEmptyCorner(0, CELL * 9, "#eab308", "YELLOW");
-  drawBaseSquare("Blue", CELL * 9, CELL * 9, COLORS.Blue, LIGHT_COLORS.Blue, BASES.Blue);
+  // 4 Corner Bases
+  drawQuadrant(0, 0, COLORS.Red, BASES.Red);
+  drawQuadrant(CELL * 9, 0, COLORS.Green, [[10.8,1.8],[12.6,1.8],[10.8,3.6],[12.6,3.6]]);
+  drawQuadrant(0, CELL * 9, COLORS.Yellow, [[1.8,11.4],[3.6,11.4],[1.8,13.2],[3.6,13.2]]);
+  drawQuadrant(CELL * 9, CELL * 9, COLORS.Blue, BASES.Blue);
 
-  // Center HOME block (cols/rows 5..8)
-  const hx = CELL * 5;
-  const hy = CELL * 5;
-  ctx.fillStyle = "#f1f5f9";
-  ctx.fillRect(hx, hy, CELL * 4, CELL * 4);
-  ctx.strokeStyle = "#0f172a";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(hx, hy, CELL * 4, CELL * 4);
+  // Center 4-triangle HOME
+  const hx = CELL * 6, hy = CELL * 6, hs = CELL * 3, mid = CELL * 7.5;
+  const tris = [
+    [[hx, hy], [hx, hy + hs], [mid, mid], COLORS.Red],
+    [[hx, hy], [hx + hs, hy], [mid, mid], COLORS.Green],
+    [[hx + hs, hy], [hx + hs, hy + hs], [mid, mid], COLORS.Yellow],
+    [[hx, hy + hs], [hx + hs, hy + hs], [mid, mid], COLORS.Blue]
+  ];
+  for (const [a, b, cPt, col] of tris) {
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.lineTo(cPt[0], cPt[1]);
+    ctx.closePath();
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+  }
 
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "900 22px sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("HOME", hx + CELL * 2, hy + CELL * 2);
-
-  // Tokens (with offset if stacked)
+  // Tokens (Red & Blue)
   const occupied = {};
   for (let p = 0; p < 2; p++) {
     const name = PLAYER_NAMES[p];
-    const tokens = p === 0 ? state.red : state.blue;
-
-    for (let i = 0; i < tokens.length; i++) {
-      const pos = tokenPosition(p, tokens[i], i);
+    const toks = p === 0 ? state.red : state.blue;
+    for (let i = 0; i < 4; i++) {
+      const pos = tokenPosition(p, toks[i], i);
       if (!pos) continue;
-
-      let px = pos[0] * CELL;
-      let py = pos[1] * CELL;
-
-      if (tokens[i] !== -1) {
-        const key = `${p}_${tokens[i]}`;
-        const offset = occupied[key] || 0;
-        occupied[key] = offset + 1;
-        if (offset) {
-          px += (offset % 2) * 12 - 6;
-          py += Math.floor(offset / 2) * 12 - 6;
-        }
+      let px = pos[0] * CELL, py = pos[1] * CELL;
+      if (toks[i] !== -1) {
+        const key = `${p}_${toks[i]}`;
+        const off = occupied[key] || 0;
+        occupied[key] = off + 1;
+        if (off) { px += (off % 2) * 9 - 4.5; py += Math.floor(off / 2) * 9 - 4.5; }
       }
-
       const highlighted = p === state.turn && die !== null && legal.includes(i) && isHumanTurn();
-      drawPinToken(px, py, COLORS[name], String(i + 1), highlighted);
+      drawPinMarker(px, py, COLORS[name], String(i + 1), highlighted);
     }
   }
-}
-
-function drawBaseSquare(name, x, y, color, lightColor, dots) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y, CELL * 5, CELL * 5);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(x + CELL * 0.75, y + CELL * 0.75, CELL * 3.5, CELL * 3.5);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 4;
-  ctx.strokeRect(x, y, CELL * 5, CELL * 5);
-
-  for (const [dx, dy] of dots) {
-    ctx.beginPath();
-    ctx.arc(dx * CELL, dy * CELL, 18, 0, Math.PI * 2);
-    ctx.fillStyle = lightColor;
-    ctx.fill();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-  }
-}
-
-function drawEmptyCorner(x, y, color, label) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y, CELL * 5, CELL * 5);
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(x + CELL * 0.75, y + CELL * 0.75, CELL * 3.5, CELL * 3.5);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 4;
-  ctx.strokeRect(x, y, CELL * 5, CELL * 5);
-
-  ctx.fillStyle = color;
-  ctx.font = "bold 14px sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, x + CELL * 2.5, y + CELL * 2.5);
-}
-
-function drawStar(cx, cy, spikes, outerRadius, innerRadius, color) {
-  let rot = Math.PI / 2 * 3;
-  const step = Math.PI / spikes;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - outerRadius);
-  for (let i = 0; i < spikes; i++) {
-    ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
-    rot += step;
-    ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
-    rot += step;
-  }
-  ctx.lineTo(cx, cy - outerRadius);
-  ctx.closePath();
-  ctx.fillStyle = color;
-  ctx.fill();
 }
 
 function isHumanTurn() {
@@ -765,61 +628,39 @@ function updateUI() {
   document.getElementById("turnText").textContent = `${name}'s Turn`;
   document.getElementById("turnBanner").className = `turn-banner banner-${name.toLowerCase()}`;
   document.getElementById("playerTypeTag").textContent = isHumanTurn() ? "Human 👤" : "AI 🤖";
-
-  const diceGlyphs = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-  document.getElementById("diceCube").textContent = die ? diceGlyphs[die - 1] : "⚄";
+  const glyphs = ["⚀","⚁","⚂","⚃","⚄","⚅"];
+  document.getElementById("diceCube").textContent = die ? glyphs[die - 1] : "⚄";
   document.getElementById("messageBox").textContent = message;
-
-  const redDone = state.red.filter(x => x === 58).length;
-  const blueDone = state.blue.filter(x => x === 58).length;
-  document.getElementById("redScore").textContent = `${redDone}/4`;
-  document.getElementById("blueScore").textContent = `${blueDone}/4`;
-
-  const diceHint = document.getElementById("diceActionHint");
-  if (winner !== null) diceHint.textContent = "Game Over";
-  else if (!isHumanTurn()) diceHint.textContent = "AI Turn";
-  else if (die !== null) diceHint.textContent = "Select a highlighted token";
-  else diceHint.textContent = "Click cube or press R to Roll";
-
+  document.getElementById("redScore").textContent = `${state.red.filter(x => x === 58).length}/4`;
+  document.getElementById("blueScore").textContent = `${state.blue.filter(x => x === 58).length}/4`;
+  const hint = document.getElementById("diceActionHint");
+  if (winner !== null) hint.textContent = "Game Over";
+  else if (!isHumanTurn()) hint.textContent = "AI Turn";
+  else if (die !== null) hint.textContent = "Select a highlighted token";
+  else hint.textContent = "Click cube or press R to roll";
   drawBoard();
 }
 
 function startGame(newMode) {
-  gameVersion++;
-  clearTimeout(rollTimer);
-  clearTimeout(aiTimer);
-
-  isRolling = false;
-  mode = newMode;
+  gameVersion++; clearTimeout(rollTimer); clearTimeout(aiTimer);
+  isRolling = false; mode = newMode;
   redHeuristic = Number(document.getElementById("redHeuristicSelect").value);
   blueHeuristic = Number(document.getElementById("blueHeuristicSelect").value);
-
-  state = { red: [-1, -1, -1, -1], blue: [-1, -1, -1, -1], turn: 0 };
-  die = null;
-  legal = [];
-  winner = null;
-
+  state = { red: [-1,-1,-1,-1], blue: [-1,-1,-1,-1], turn: 0 };
+  die = null; legal = []; winner = null;
   document.getElementById("diceCube").classList.remove("rolling");
   document.getElementById("menuView").classList.add("hidden");
   document.getElementById("gameView").classList.remove("hidden");
   document.getElementById("aiStepBtn").classList.toggle("hidden", mode !== "ai_ai");
-
-  if (mode === "human_ai") message = "Red is Human. Blue is AI. Roll the dice!";
-  else if (mode === "human_human") message = "Red's Turn. Roll the dice!";
-  else message = "AI vs AI mode. Press SPACE or Next AI Turn.";
-
+  message = mode === "human_ai" ? "Red is Human. Blue is AI. Roll the dice!"
+    : mode === "human_human" ? "Red's Turn. Roll the dice!"
+    : "AI vs AI mode. Press SPACE or Next AI Turn.";
   updateUI();
 }
 
 function showMenu() {
-  gameVersion++;
-  clearTimeout(rollTimer);
-  clearTimeout(aiTimer);
-  isRolling = false;
-  die = null;
-  legal = [];
-  mode = "menu";
-
+  gameVersion++; clearTimeout(rollTimer); clearTimeout(aiTimer);
+  isRolling = false; die = null; legal = []; mode = "menu";
   document.getElementById("diceCube").classList.remove("rolling");
   document.getElementById("menuView").classList.remove("hidden");
   document.getElementById("gameView").classList.add("hidden");
@@ -833,32 +674,20 @@ function checkWinner() {
 
 function handleRoll() {
   if (winner !== null || die !== null || !isHumanTurn() || isRolling || mode === "menu") return;
-
   isRolling = true;
-  const currentVersion = gameVersion;
-  const currentPlayer = state.turn;
-  const diceCube = document.getElementById("diceCube");
-  diceCube.classList.add("rolling");
-
+  const ver = gameVersion, p = state.turn, cube = document.getElementById("diceCube");
+  cube.classList.add("rolling");
   rollTimer = setTimeout(() => {
-    if (currentVersion !== gameVersion || mode === "menu") return;
-    diceCube.classList.remove("rolling");
-    isRolling = false;
-
+    if (ver !== gameVersion || mode === "menu") return;
+    cube.classList.remove("rolling"); isRolling = false;
     const d = Math.floor(Math.random() * 6) + 1;
-    die = d;
-    legal = legalMoves(state, currentPlayer, d);
-
-    if (legal.length === 0) {
-      state = applyNoMove(state, currentPlayer, d);
-      message = `${PLAYER_NAMES[currentPlayer]} rolled ${d}. No legal moves available.`;
-      die = null;
-      legal = [];
-      checkWinner();
-      updateUI();
-      maybeTriggerAi();
+    die = d; legal = legalMoves(state, p, d);
+    if (!legal.length) {
+      state = applyNoMove(state, p, d);
+      message = `${PLAYER_NAMES[p]} rolled ${d}. No legal moves.`;
+      die = null; legal = []; checkWinner(); updateUI(); maybeTriggerAi();
     } else {
-      message = `${PLAYER_NAMES[currentPlayer]} rolled ${d}! Click a highlighted token.`;
+      message = `${PLAYER_NAMES[p]} rolled ${d}! Click a highlighted token.`;
       updateUI();
     }
   }, 350);
@@ -866,78 +695,48 @@ function handleRoll() {
 
 function moveHuman(idx) {
   if (die === null || !legal.includes(idx) || !isHumanTurn() || winner !== null) return;
-  const p = state.turn;
-  state = applyMove(state, p, idx, die);
-  message = `${PLAYER_NAMES[p]} moved Token ${idx + 1}.`;
-  die = null;
-  legal = [];
-  checkWinner();
-  updateUI();
-  maybeTriggerAi();
+  state = applyMove(state, state.turn, idx, die);
+  message = `${PLAYER_NAMES[1 - state.turn === state.turn ? state.turn : state.turn]} moved Token ${idx + 1}.`;
+  die = null; legal = []; checkWinner(); updateUI(); maybeTriggerAi();
 }
 
 function maybeTriggerAi() {
   if (mode === "human_ai" && state.turn !== humanPlayer && winner === null) {
-    const currentVersion = gameVersion;
+    const ver = gameVersion;
     clearTimeout(aiTimer);
-    aiTimer = setTimeout(() => {
-      if (currentVersion !== gameVersion) return;
-      aiStep(currentVersion);
-    }, 550);
+    aiTimer = setTimeout(() => { if (ver === gameVersion) aiStep(ver); }, 550);
   }
 }
 
-function aiStep(expectedVersion = gameVersion) {
-  if (expectedVersion !== gameVersion) return;
-  if (winner !== null || (mode !== "human_ai" && mode !== "ai_ai")) return;
+function aiStep(ver = gameVersion) {
+  if (ver !== gameVersion || winner !== null || (mode !== "human_ai" && mode !== "ai_ai")) return;
   if (mode === "human_ai" && state.turn === humanPlayer) return;
   if (die !== null || isRolling) return;
-
-  const p = state.turn;
-  const d = Math.floor(Math.random() * 6) + 1;
-  die = d;
+  const p = state.turn, d = Math.floor(Math.random() * 6) + 1;
   const moves = legalMoves(state, p, d);
-
-  if (moves.length === 0) {
+  if (!moves.length) {
     state = applyNoMove(state, p, d);
-    message = `AI ${PLAYER_NAMES[p]} rolled ${d}. No legal move available.`;
+    message = `AI ${PLAYER_NAMES[p]} rolled ${d}. No legal move.`;
   } else {
     const hid = p === 0 ? redHeuristic : blueHeuristic;
     const idx = chooseAiMove(state, d, hid);
-    if (idx === null) {
-      state = applyNoMove(state, p, d);
-    } else {
-      state = applyMove(state, p, idx, d);
-      message = `AI ${PLAYER_NAMES[p]} rolled ${d}, moved Token ${idx + 1} (H${hid + 1}).`;
-    }
+    state = idx !== null ? applyMove(state, p, idx, d) : applyNoMove(state, p, d);
+    message = `AI ${PLAYER_NAMES[p]} rolled ${d}, moved Token ${idx + 1} (H${hid + 1}).`;
   }
-
-  die = null;
-  legal = [];
-  checkWinner();
-  updateUI();
-  maybeTriggerAi();
+  die = null; legal = []; checkWinner(); updateUI(); maybeTriggerAi();
 }
 
 canvas.addEventListener("click", (e) => {
   if (mode === "menu" || die === null || !isHumanTurn() || winner !== null) return;
-
   const rect = canvas.getBoundingClientRect();
   const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
   const my = (e.clientY - rect.top) * (canvas.height / rect.height);
-
-  const p = state.turn;
-  const tokens = p === 0 ? state.red : state.blue;
-
+  const p = state.turn, toks = p === 0 ? state.red : state.blue;
   for (const idx of legal) {
-    const pos = tokenPosition(p, tokens[idx], idx);
+    const pos = tokenPosition(p, toks[idx], idx);
     if (!pos) continue;
-    const cx = pos[0] * CELL;
-    const cy = pos[1] * CELL;
-    if ((mx - cx) ** 2 + (my - cy) ** 2 <= 30 ** 2) {
-      moveHuman(idx);
-      break;
-    }
+    const cx = pos[0] * CELL, cy = pos[1] * CELL;
+    if ((mx - cx) ** 2 + (my - cy) ** 2 <= 28 ** 2) { moveHuman(idx); break; }
   }
 });
 
@@ -951,52 +750,33 @@ window.addEventListener("keydown", (e) => {
 function runTournament() {
   if (tournamentRunning) return;
   tournamentRunning = true;
-
   const log = document.getElementById("tournamentLog");
   log.classList.remove("hidden");
   log.textContent = "Simulating 16 matches...";
-
   setTimeout(() => {
     try {
       const lines = [];
-      let totalRedWins = 0, totalBlueWins = 0, totalDraws = 0;
-
+      let rWins = 0, bWins = 0, draws = 0;
       for (let r = 0; r < 4; r++) {
         for (let b = 0; b < 4; b++) {
-          let s = { red: [-1, -1, -1, -1], blue: [-1, -1, -1, -1], turn: 0 };
-          let turns = 0;
-          let result = "Draw";
-
+          let s = { red: [-1,-1,-1,-1], blue: [-1,-1,-1,-1], turn: 0 }, turns = 0, res = "Draw";
           while (turns < 200) {
-            const p = s.turn;
-            const d = Math.floor(Math.random() * 6) + 1;
-            const moves = legalMoves(s, p, d);
-            if (moves.length > 0) {
+            const p = s.turn, d = Math.floor(Math.random() * 6) + 1, moves = legalMoves(s, p, d);
+            if (moves.length) {
               const idx = chooseAiMove(s, d, p === 0 ? r : b);
               s = idx !== null ? applyMove(s, p, idx, d) : applyNoMove(s, p, d);
-            } else {
-              s = applyNoMove(s, p, d);
-            }
+            } else s = applyNoMove(s, p, d);
             turns++;
-            if (isWinner(s, 0)) { result = "Red Win"; totalRedWins++; break; }
-            if (isWinner(s, 1)) { result = "Blue Win"; totalBlueWins++; break; }
+            if (isWinner(s, 0)) { res = "Red Win"; rWins++; break; }
+            if (isWinner(s, 1)) { res = "Blue Win"; bWins++; break; }
           }
-
-          if (result === "Draw") totalDraws++;
-          lines.push(`H${r + 1} vs H${b + 1}: ${result} (${turns} turns)`);
+          if (res === "Draw") draws++;
+          lines.push(`H${r + 1} vs H${b + 1}: ${res} (${turns} turns)`);
         }
       }
-
-      log.textContent =
-        "TOURNAMENT RESULTS (16 MATCHES)\n\n" +
-        lines.join("\n") +
-        `\n\n-----------------------------\nRed Wins: ${totalRedWins}\nBlue Wins: ${totalBlueWins}\nDraws: ${totalDraws}`;
-    } catch (error) {
-      log.textContent = "Tournament error: " + error.message;
-    } finally {
-      tournamentRunning = false;
-    }
-  }, 100);
+      log.textContent = lines.join("\n") + `\n\nRed: ${rWins} | Blue: ${bWins} | Draws: ${draws}`;
+    } finally { tournamentRunning = false; }
+  }, 80);
 }
 
 drawBoard();
